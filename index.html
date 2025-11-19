@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SepatuKita - Marketplace Sepatu Berkualitas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>SepatuKita</h1>
+        <p>Marketplace Sepatu Berkualitas</p>
+    </header>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="products.html">Produk</a>
+        <a href="login.html">Masuk</a>
+        <a href="register.html">Daftar Member</a>
+        <a href="contact.html">Kontak</a>
+        <a href="about.html">Tentang Kami</a>
+    </nav>
+    <div class="banner">
+        <h1>Temukan Sepatu Impian Anda!</h1>
+    </div>
+    <div class="container">
+        <div id="loginStatus" style="text-align: center; margin-bottom: 20px;">
+            <!-- Elemen ini akan diubah berdasarkan status login -->
+        </div>
+        <h2>Produk Unggulan</h2>
+        <div class="products">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=250&q=80" alt="Sepatu Running Nike">
+                <div class="product-info">
+                    <div class="product-name">Sepatu Running Nike Air Zoom</div>
+                    <div class="product-price">Rp 1.500.000</div>
+                    <div class="product-description">Sepatu ringan untuk olahraga sehari-hari, mendukung kesehatan kaki Anda.</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=250&q=80" alt="Sepatu Casual Adidas">
+                <div class="product-info">
+                    <div class="product-name">Sepatu Casual Adidas Stan Smith</div>
+                    <div class="product-price">Rp 1.200.000</div>
+                    <div class="product-description">Desain klasik untuk gaya santai, bahan berkualitas tinggi.</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=250&q=80" alt="Sepatu Basket Jordan">
+                <div class="product-info">
+                    <div class="product-name">Sepatu Basket Jordan 1 High</div>
+                    <div class="product-price">Rp 2.000.000</div>
+                    <div class="product-description">Untuk pemain basket, memberikan dukungan maksimal saat bergerak.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2023 SepatuKita. Semua hak dilindungi. Promosikan gaya hidup sehat!</p>
+    </footer>
+
+    <script>
+        // Cek status login saat halaman dimuat
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const userEmail = localStorage.getItem('userEmail');
+        const loginStatusDiv = document.getElementById('loginStatus');
+
+        if (isLoggedIn === 'true' && userEmail) {
+            // Jika sudah login, tampilkan pesan selamat datang dan tombol logout
+            loginStatusDiv.innerHTML = `
+                <p style="color: #27ae60; font-weight: bold;">Selamat datang, ${userEmail}! Anda sudah login sebagai member.</p>
+                <button id="logoutBtn" style="background-color: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">Logout</button>
+            `;
+            
+            // Event listener untuk tombol logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userEmail');
+                alert('Anda telah logout.');
+                location.reload(); // Reload halaman untuk update tampilan
+            });
+        } else {
+            // Jika belum login, tampilkan tombol login/register
+            loginStatusDiv.innerHTML = `
+                <p>Daftar atau masuk untuk mendapatkan diskon member!</p>
+                <a href="register.html" style="margin-right: 10px;"><button style="background-color: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">Daftar</button></a>
+                <a href="login.html"><button style="background-color: #2ecc71; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">Masuk</button></a>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk Member - SepatuKita</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>SepatuKita</h1>
+        <p>Marketplace Sepatu Berkualitas</p>
+    </header>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="products.html">Produk</a>
+        <a href="login.html">Masuk</a>
+        <a href="register.html">Daftar Member</a>
+        <a href="contact.html">Kontak</a>
+        <a href="about.html">Tentang Kami</a>
+    </nav>
+    <div class="container">
+        <h2>Masuk ke Akun Member SepatuKita</h2>
+        <p>Masuklah untuk mengakses fitur eksklusif seperti diskon member, riwayat pembelian, dan tips sepatu untuk gaya hidup sehat!</p>
+        <form id="loginForm" action="#" method="post">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required placeholder="contoh@email.com">
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required placeholder="Masukkan password Anda">
+
+            <button type="submit">Masuk</button>
+        </form>
+        <p style="text-align: center; margin-top: 20px;">Belum punya akun? <a href="register.html" style="color: #3498db;">Daftar di sini</a> untuk bergabung dengan komunitas kami!</p>
+    </div>
+    <footer>
+        <p>&copy; 2023 SepatuKita. Semua hak dilindungi. Promosikan gaya hidup sehat!</p>
+    </footer>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email && password) {
+                // Simpan status login di localStorage (simulasi)
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email); // Simpan email sebagai nama pengguna
+                
+                alert('Login berhasil! Selamat datang di SepatuKita.');
+                window.location.href = 'index.html'; // Redirect ke beranda
+            } else {
+                alert('Harap isi semua field dengan benar.');
+            }
+        });
+    </script>
+</body>
+</html>
